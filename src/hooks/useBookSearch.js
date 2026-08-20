@@ -15,7 +15,7 @@ export function useBookSearch(query) {
     setStatus('loading');
 
     const timeoutId = setTimeout(() => {
-      fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}`, {
+      fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&fields=key,title,author_name,cover_i,first_publish_year,edition_count,subject`, {
         signal: controller.signal
       })
         .then(res => {
