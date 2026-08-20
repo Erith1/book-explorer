@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Header from './components/Header';
 import SearchBar from './components/SearchBar';
 import BookList from './components/BookList';
 import BookModal from './components/BookModal';
@@ -12,17 +13,28 @@ function App() {
   const { books, status } = useBookSearch(query);
 
   return (
-    <div className="app">
-      <h1>Book Explorer</h1>
+    <div className="page">
+      <Header />
 
-      <SearchBar query={query} onQueryChange={setQuery} />
+      <main className="app">
+        <section className="search-panel">
+          <h2>Find your next book</h2>
+          <SearchBar query={query} onQueryChange={setQuery} />
+        </section>
 
-      {status === 'loading' && <LoadingSpinner />}
-      {status === 'error' && <p>Something went wrong. Try again.</p>}
-      {status === 'success' && books.length === 0 && <p>No books found.</p>}
-      {status === 'success' && books.length > 0 && (
-        <BookList books={books} onSelect={setSelectedBook} />
-      )}
+        <section className="results-panel">
+          {status === 'loading' && <LoadingSpinner />}
+          {status === 'error' && (
+            <p className="status-message">Something went wrong. Try again.</p>
+          )}
+          {status === 'success' && books.length === 0 && (
+            <p className="status-message">No books found.</p>
+          )}
+          {status === 'success' && books.length > 0 && (
+            <BookList books={books} onSelect={setSelectedBook} />
+          )}
+        </section>
+      </main>
 
       <BookModal book={selectedBook} onClose={() => setSelectedBook(null)} />
     </div>
